@@ -1,0 +1,17 @@
+.backdrop {
+    --zIndex: 999999;
+    --opacity: 0;
+    --right: 101%;
+    --bottom: 101%;
+
+    background: #777777c0;
+    backdrop-filter: blur(5px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    right: var(--right);
+    bottom: var(--bottom);
+    opacity: var(--opacity);
+    z-index: var(--zIndex);
+}
