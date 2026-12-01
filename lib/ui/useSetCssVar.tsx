@@ -1,7 +1,7 @@
 import { useCallback, type RefObject } from "react";
 
 export const useSetCssVar = (
-    ref: RefObject<HTMLDivElement | null>
+    ref: RefObject<HTMLElement | null>
 ) => useCallback((changes: Record<string, string>) => {
     Object.entries(changes).forEach(([variable, value]) => {
         ref.current?.style.setProperty(variable, value);

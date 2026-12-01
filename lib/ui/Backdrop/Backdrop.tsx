@@ -1,6 +1,32 @@
-import { useEffect, useRef, type PropsWithChildren, type ReactElement } from "react";
+import { useEffect, useRef, type PropsWithChildren, type ReactElement, createElement } from "react";
 import styles from './Backdrop.module.css';
 import { useSetCssVar } from "../useSetCssVar";
+
+export function createStyled<Vars extends string[]>(
+    tagName: string,
+    className: string,
+) {
+    type Props = PropsWithChildren<{
+    } & { [Key in Vars[number]]: string }>;
+
+    return function Styled({
+        children,
+        ...cssVars
+    }: Props) {
+        const ref = useRef<HTMLElement>(null);
+        const setCssVar = useSetCssVar(ref);
+
+        useEffect(() => {
+            setCssVar(cssVars);
+        });
+
+        return createElement(
+            tagName,
+            { className, ref },
+            children
+        ); 
+    };
+}
 
 export function Backdrop({
     open,
@@ -28,3 +54,4 @@ export function Backdrop({
         </div>
     );
 }
+
