@@ -1,32 +1,8 @@
-import { useEffect, useRef, type PropsWithChildren, type ReactElement, createElement } from "react";
+import { type PropsWithChildren, type ReactElement } from "react";
 import styles from './Backdrop.module.css';
-import { useSetCssVar } from "../useSetCssVar";
+import { createStyled } from "../Styled";
 
-export function createStyled<Vars extends string[]>(
-    tagName: string,
-    className: string,
-) {
-    type Props = PropsWithChildren<{
-    } & { [Key in Vars[number]]: string }>;
-
-    return function Styled({
-        children,
-        ...cssVars
-    }: Props) {
-        const ref = useRef<HTMLElement>(null);
-        const setCssVar = useSetCssVar(ref);
-
-        useEffect(() => {
-            setCssVar(cssVars);
-        });
-
-        return createElement(
-            tagName,
-            { className, ref },
-            children
-        ); 
-    };
-}
+const StyledBackdrop = createStyled('div', styles.backdrop);
 
 export function Backdrop({
     open,
@@ -36,22 +12,15 @@ export function Backdrop({
     open: boolean;
     zIndex?: number;
 }>): ReactElement {
-    const ref = useRef<HTMLDivElement>(null);
-    const setCssVar = useSetCssVar(ref);
-
-    useEffect(() => {
-        setCssVar({
-            '--right': open ? '0' : '101%',
-            '--bottom': open ? '0' : '101%',
-            '--opacity': open ? '1' : '0',
-            '--zIndex': String(zIndex),
-        });
-    }, [setCssVar, open, zIndex]);
-
     return (
-        <div className={styles.backdrop} ref={ref}>
+        <StyledBackdrop
+            $right={open ? '0' : '101%'}
+            $bottom={open ? '0' : '101%'}
+            $opacity={open ? '1' : '0'}
+            $zIndex={String(zIndex)}
+        >
             {children}
-        </div>
-    );
+        </StyledBackdrop>
+    )
 }
 
