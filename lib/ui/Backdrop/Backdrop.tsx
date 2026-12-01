@@ -14,10 +14,10 @@ export function Backdrop({
 }>): ReactElement {
     return (
         <StyledBackdrop
-            $right={open ? '0' : '101%'}
-            $bottom={open ? '0' : '101%'}
-            $opacity={open ? '1' : '0'}
-            $zIndex={String(zIndex)}
+            _right={open ? '0' : '101%'}
+            _bottom={open ? '0' : '101%'}
+            _opacity={open ? '1' : '0'}
+            _zIndex={String(zIndex)}
         >
             {children}
         </StyledBackdrop>

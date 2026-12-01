@@ -13,7 +13,7 @@ const useSetCssVar = (
 }, []);
 
 export function createStyled<
-    Vars extends `$${string}`[],
+    Vars extends `_${string}`[],
     TagName extends StylableTagName
 >(
     tagName: TagName,
@@ -48,7 +48,7 @@ export function createStyled<
         const restProps: Record<string, unknown> = {};
 
         for (const [key, value] of Object.entries(props)) {
-            if (key[0] === '$') {
+            if (key[0] === '_') {
                 cssVars['--' + key.slice(1)] = value as string;
             } else {
                 restProps[key] = value;
@@ -70,3 +70,4 @@ export function createStyled<
         )
     });
 }
+
