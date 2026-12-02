@@ -1,4 +1,4 @@
-import { Ref, MutableRefObject } from "react";
+import type { Ref, RefObject } from "react";
 
 // https://stackoverflow.com/a/72550533
 // what if you're using forwardRef and also need a local ref?
@@ -14,7 +14,7 @@ export const assignRefs = <T>(...refs: Ref<T | null>[]) =>
             if (typeof r === "function") {
                 r(node);
             } else if (r) {
-                (r as MutableRefObject<T | null>).current = node;
+                (r as RefObject<T | null>).current = node;
             }
         });
     };

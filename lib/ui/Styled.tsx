@@ -1,4 +1,11 @@
-import { forwardRef, useCallback, useEffect, useRef, type ComponentPropsWithoutRef, type ElementType } from "react";
+import {
+    forwardRef,
+    useCallback,
+    useEffect,
+    useRef,
+    type ComponentPropsWithoutRef,
+    type ElementType,
+} from "react";
 import { assignRefs } from "./refs";
 
 type StylableTagMap = SVGElementTagNameMap & HTMLElementTagNameMap;
@@ -13,16 +20,22 @@ const useSetCssVar = (
 // oxlint-disable-next-line react/exhaustive-deps - style exists on a ref and should not count
 }, []);
 
+type CssVarRecord = Record<`_${string}`, `--${string}`>;
+type RejectInvalidKeys<
+    Vars extends CssVarRecord
+> = { [K in keyof Vars]: K extends `_${string}` ? Vars[K] : never };
+
 export function createStyled<
-    const Vars extends `_${string}`[],
+    const Vars extends CssVarRecord,
     TagName extends StylableTagName,
 >(
     tagName: TagName,
     className: string,
+    vars: Vars & RejectInvalidKeys<Vars>,
 ) {
     type Node = StylableTagMap[TagName];
     type Props = ComponentPropsWithoutRef<TagName> & {
-        [Key in Vars[number]]: string | number;
+        [Key in keyof Vars]?: string | number;
     };
 
     return forwardRef<Node, Props>(function Styled(
@@ -36,8 +49,9 @@ export function createStyled<
         const restProps: Record<string, unknown> = {};
 
         for (const [key, value] of Object.entries(props)) {
-            if (key[0] === '_') {
-                cssVars['--' + key.slice(1)] = String(value);
+            const customProp = vars[key];
+            if (customProp) {
+                cssVars[customProp] = String(value);
             } else {
                 restProps[key] = value;
             }

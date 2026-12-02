@@ -2,7 +2,12 @@ import { type PropsWithChildren, type ReactElement } from "react";
 import styles from './Backdrop.module.css';
 import { createStyled } from "../Styled";
 
-const StyledBackdrop = createStyled('div', styles.backdrop);
+const StyledBackdrop = createStyled('div', styles.backdrop, {
+    _right: '--right',
+    _bottom: '--bottom',
+    _opacity: '--opacity',
+    _zIndex: '--zIndex',
+});
 
 export function Backdrop({
     open,
