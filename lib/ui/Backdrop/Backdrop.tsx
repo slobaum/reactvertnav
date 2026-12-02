@@ -1,8 +1,8 @@
 import { type PropsWithChildren, type ReactElement } from "react";
 import styles from './Backdrop.module.css';
-import { createStyled } from "../Styled";
+import { cssVarProps } from "../cssVarProps";
 
-const StyledBackdrop = createStyled('div', styles.backdrop, {
+const StyledBackdrop = cssVarProps('div', styles.backdrop, {
     _right: '--right',
     _bottom: '--bottom',
     _opacity: '--opacity',

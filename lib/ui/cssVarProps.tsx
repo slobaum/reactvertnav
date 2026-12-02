@@ -25,7 +25,7 @@ type RejectInvalidKeys<
     Vars extends CssVarRecord
 > = { [K in keyof Vars]: K extends `_${string}` ? Vars[K] : never };
 
-export function createStyled<
+export function cssVarProps<
     const Vars extends CssVarRecord,
     TagName extends StylableTagName,
 >(
