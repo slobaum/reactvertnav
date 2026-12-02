@@ -1,4 +1,5 @@
 import { forwardRef, useCallback, useEffect, useRef, type ComponentPropsWithoutRef, type ElementType } from "react";
+import { assignRefs } from "./refs";
 
 type StylableTagMap = SVGElementTagNameMap & HTMLElementTagNameMap;
 type StylableTagName = keyof StylableTagMap;
@@ -31,19 +32,6 @@ export function createStyled<
         const ref = useRef<Node>(null);
         const setCssVar = useSetCssVar(ref);
 
-        const mergedRef = useCallback(
-            (node: Node | null) => {
-                ref.current = node;
-
-                if (typeof externalRef === 'function') {
-                    externalRef(node);
-                } else if (externalRef) {
-                    externalRef.current = node;
-                }
-            },
-            [externalRef]
-        );
-
         const cssVars: Record<string, string> = {};
         const restProps: Record<string, unknown> = {};
 
@@ -65,7 +53,7 @@ export function createStyled<
             <Tag
                 {...restProps}
                 className={className}
-                ref={mergedRef}
+                ref={assignRefs(ref, externalRef)}
             />
         )
     });
