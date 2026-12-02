@@ -13,15 +13,15 @@ const useSetCssVar = (
 }, []);
 
 export function createStyled<
-    Vars extends `_${string}`[],
-    TagName extends StylableTagName
+    const Vars extends `_${string}`[],
+    TagName extends StylableTagName,
 >(
     tagName: TagName,
-    className?: string,
+    className: string,
 ) {
     type Node = StylableTagMap[TagName];
     type Props = ComponentPropsWithoutRef<TagName> & {
-        [Key in Vars[number]]: string;
+        [Key in Vars[number]]: string | number;
     };
 
     return forwardRef<Node, Props>(function Styled(
@@ -49,7 +49,7 @@ export function createStyled<
 
         for (const [key, value] of Object.entries(props)) {
             if (key[0] === '_') {
-                cssVars['--' + key.slice(1)] = value as string;
+                cssVars['--' + key.slice(1)] = String(value);
             } else {
                 restProps[key] = value;
             }
@@ -63,9 +63,9 @@ export function createStyled<
 
         return (
             <Tag
+                {...restProps}
                 className={className}
                 ref={mergedRef}
-                {...restProps}
             />
         )
     });
