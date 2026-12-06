@@ -1,12 +1,11 @@
 import { type PropsWithChildren, type ReactElement } from "react";
+import { cssComponent } from "@csscomponents/csscomponents";
 import styles from './Backdrop.module.css';
-import { cssVarProps } from "../cssVarProps";
 
-const StyledBackdrop = cssVarProps('div', styles.backdrop, {
-    _right: '--right',
-    _bottom: '--bottom',
-    _opacity: '--opacity',
+
+const StyledBackdrop = cssComponent('div', styles.backdrop, {
     _zIndex: '--zIndex',
+    $open: styles.backdropOpen,
 });
 
 export function Backdrop({
@@ -19,10 +18,8 @@ export function Backdrop({
 }>): ReactElement {
     return (
         <StyledBackdrop
-            _right={open ? '0' : '101%'}
-            _bottom={open ? '0' : '101%'}
-            _opacity={open ? '1' : '0'}
-            _zIndex={String(zIndex)}
+            _zIndex={zIndex}
+            $open={open}
         >
             {children}
         </StyledBackdrop>
