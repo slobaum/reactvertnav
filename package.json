@@ -40,6 +40,6 @@
     "vite-plugin-dts": "^5.1.2"
   },
   "dependencies": {
-    "@csscomponents/csscomponents": "0.1.0"
+    "@csscomponents/csscomponents": "0.1.2"
   }
 }
