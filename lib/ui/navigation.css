@@ -1,0 +1,31 @@
+.container {
+    --bg: #222;
+    --borderColor: #000;
+    --zIndex: 990;
+    --width: 300px;
+
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    top: 0;
+    left: calc(-10px - var(--width));
+    min-width: var(--width);
+    max-width: var(--width);
+    box-sizing: border-box;
+    height: 100%;
+    background: var(--bg);
+    border-right: 3px solid var(--borderColor);
+    transition: left .25s ease;
+    font-size: 1.15rem;
+    z-index: var(--zIndex);
+    &.active {
+        left: 0;
+    }
+}
+@media (--lg) {
+    .container {
+        position: static;
+        left: 0;
+    }
+}
+
